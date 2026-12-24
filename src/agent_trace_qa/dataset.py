@@ -264,17 +264,22 @@ def select_stratified_task_rows(
     rows: list[dict[str, str]],
     tasks_per_benchmark: int,
     seed: int = 20261225,
+    exclude_task_ids: set[str] | None = None,
 ) -> list[dict[str, str]]:
     """Deterministically sample `tasks_per_benchmark` unique tasks per benchmark.
 
     Preserves ALL agent trajectories belonging to every selected task so multi-agent
-    Best-of-K groups stay completely intact.
+    Best-of-K groups stay completely intact. Supports `exclude_task_ids` for strictly
+    disjoint follow-up cohorts (e.g. `test_v2_fresh` excluding `test_v1`).
     """
     if tasks_per_benchmark <= 0:
         return list(rows)
+    excl = exclude_task_ids or set()
     rng = random.Random(seed)
     by_bench_task: dict[str, dict[str, list[dict[str, str]]]] = {}
     for r in rows:
+        if r["norm_task_id"] in excl:
+            continue
         by_bench_task.setdefault(r["benchmark"], {}).setdefault(r["norm_task_id"], []).append(r)
 
     chosen: list[dict[str, str]] = []
@@ -345,6 +350,7 @@ def fetch_agent_reward_bench(
     per_benchmark: int = 0,
     tasks_per_benchmark: int = 0,
     seed: int = 20261225,
+    exclude_seed: int | None = None,
     compact_json: bool = True,
     max_trajs: int | None = None,
 ) -> dict[str, Any]:
@@ -367,7 +373,16 @@ def fetch_agent_reward_bench(
 
     # Task-grouped cohort sampling keeps ALL agent trajectories per task intact (for Best-of-K)
     if tasks_per_benchmark > 0:
-        target_rows = select_stratified_task_rows(all_rows, tasks_per_benchmark=tasks_per_benchmark, seed=seed)
+        excl_ids: set[str] = set()
+        if exclude_seed is not None:
+            prev_rows = select_stratified_task_rows(all_rows, tasks_per_benchmark=tasks_per_benchmark, seed=exclude_seed)
+            excl_ids = {r["norm_task_id"] for r in prev_rows}
+            print(f"      excluding {len(excl_ids)} tasks from prior seed={exclude_seed}")
+        target_rows = select_stratified_task_rows(
+            all_rows, tasks_per_benchmark=tasks_per_benchmark, seed=seed, exclude_task_ids=excl_ids
+        )
+        overlap = excl_ids & {r["norm_task_id"] for r in target_rows}
+        assert len(overlap) == 0, f"Cohort overlap detected: {overlap}"
         judge_target_rows = target_rows
     else:
         target_rows = select_stratified_rows(all_rows, per_benchmark=per_benchmark)
@@ -466,6 +481,7 @@ def fetch_agent_reward_bench(
         "per_benchmark": per_benchmark,
         "tasks_per_benchmark": tasks_per_benchmark,
         "seed": seed,
+        "exclude_seed": exclude_seed,
         "compact_json": compact_json,
         "judges": judges,
         "metadata_counts": meta_counts,

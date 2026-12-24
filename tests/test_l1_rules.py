@@ -51,16 +51,25 @@ def test_url_oscillation():
 
 
 def test_error_streak_and_timeout():
-    steps = [
+    # 3 trailing errors + timeout (no tail loop) triggers warnings, passes to L2 in v0.5
+    steps_3 = [
         {"url": f"https://a.test/{i}", "action": f"click('{i}')", "last_action_error": "Timeout" if i >= 27 else "", "axtree_pruned": f"p{i}"}
         for i in range(30)
     ]
-    res = audit_trajectory_l1({"valid": True, "steps": steps})
-    assert "error_streak" in res["triggered_rules"]
-    assert "max_step_timeout" in res["triggered_rules"]
-    assert "empty_or_aborted_end" in res["triggered_rules"]
-    assert res["auto_reject_candidate"] is True
-    assert len(res["keyframe_indices"]) <= 6
+    res3 = audit_trajectory_l1({"valid": True, "steps": steps_3})
+    assert "error_streak" in res3["triggered_rules"]
+    assert "max_step_timeout" in res3["triggered_rules"]
+    assert "empty_or_aborted_end" in res3["triggered_rules"]
+    assert res3["auto_reject_candidate"] is False
+
+    # 4+ consecutive errors triggers severe_error_streak -> auto_reject_candidate in v0.5
+    steps_4 = [
+        {"url": f"https://a.test/{i}", "action": f"click('{i}')", "last_action_error": "Timeout" if i >= 26 else "", "axtree_pruned": f"p{i}"}
+        for i in range(30)
+    ]
+    res4 = audit_trajectory_l1({"valid": True, "steps": steps_4})
+    assert res4["auto_reject_candidate"] is True
+    assert len(res4["keyframe_indices"]) <= 6
 
 
 def test_side_effect_sentinel_not_auto_reject():
@@ -126,3 +135,61 @@ def test_state_rollback_to_initial_dom_and_dhash(tmp_path: Path):
         ],
     }
     assert "state_rollback_to_initial" not in audit_trajectory_l1(traj_short)["triggered_rules"]
+
+
+def test_v05_terminal_obs_and_tail_stuck_auto_reject():
+    # 1. Completed task with trailing action=None observation + harmless timeout error MUST NOT auto-reject
+    traj_done_with_tail_err = {
+        "valid": True,
+        "steps": [
+            {"url": "https://a.test/shop", "action": "click('1')", "axtree_pruned": "[1] button 'Order'"},
+            {"url": "https://a.test/cart", "action": "click('2')", "axtree_pruned": "[2] button 'Submit'"},
+            {"url": "https://a.test/confirm", "action": None, "last_action_error": "TimeoutError: Locator click", "axtree_pruned": "text 'Order placed'"},
+        ],
+    }
+    res1 = audit_trajectory_l1(traj_done_with_tail_err)
+    assert res1["auto_reject_candidate"] is False
+    assert "empty_or_aborted_end" in res1["triggered_rules"]  # warning only!
+
+    # 2. send_msg_to_user at steps[-2] followed by terminal obs action=None MUST set has_final_msg=True
+    traj_msg_before_obs = {
+        "valid": True,
+        "steps": [
+            {"url": "https://a.test/p", "action": "click('1')", "axtree_pruned": "a"},
+            {"url": "https://a.test/p", "action": "send_msg_to_user('Answer is 42')", "axtree_pruned": "b"},
+            {"url": "https://a.test/p", "action": None, "axtree_pruned": "b"},
+        ],
+    }
+    res2 = audit_trajectory_l1(traj_msg_before_obs)
+    assert res2["has_final_msg"] is True
+    assert res2["auto_reject_candidate"] is False
+
+    # 3. Mid-run loop that recovers and finishes MUST NOT auto-reject
+    traj_recovered = {
+        "valid": True,
+        "steps": [
+            {"url": "https://a.test/1", "action": "click('9')", "axtree_pruned": "s1"},
+            {"url": "https://a.test/1", "action": "click('9')", "axtree_pruned": "s2"},
+            {"url": "https://a.test/1", "action": "click('9')", "axtree_pruned": "s3"},
+            {"url": "https://a.test/2", "action": "click('10')", "axtree_pruned": "s4"},
+            {"url": "https://a.test/3", "action": "click('11')", "axtree_pruned": "s5"},
+            {"url": "https://a.test/4", "action": "click('12')", "axtree_pruned": "s6"},
+            {"url": "https://a.test/5", "action": "click('13')", "axtree_pruned": "s7"},
+            {"url": "https://a.test/6", "action": None, "axtree_pruned": "done"},
+        ],
+    }
+    res3 = audit_trajectory_l1(traj_recovered)
+    assert res3["pred_looping"] is True
+    assert res3["auto_reject_candidate"] is False
+
+    # 4. Still looping at the tail without final answer MUST auto-reject
+    traj_tail_stuck = {
+        "valid": True,
+        "steps": [
+            {"url": "https://a.test/1", "action": "click('9')", "axtree_pruned": "s1"},
+            {"url": "https://a.test/1", "action": "click('9')", "axtree_pruned": "s2"},
+            {"url": "https://a.test/1", "action": "click('9')", "axtree_pruned": "s3"},
+            {"url": "https://a.test/1", "action": None, "axtree_pruned": "s3"},
+        ],
+    }
+    assert audit_trajectory_l1(traj_tail_stuck)["auto_reject_candidate"] is True

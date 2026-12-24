@@ -293,24 +293,34 @@ def audit_trajectory_l1(
         for i in stall_steps:
             step_anomalies[i].append("state_stall")
 
+    # Identify real action step indices (in BrowserGym, steps[-1] is typically a terminal obs with action=None)
+    act_indices = [i for i, s in enumerate(steps) if str(s.get("action") or "").strip()]
+    last_action = str(steps[act_indices[-1]].get("action") or "") if act_indices else ""
+    has_final_msg = any(
+        _is_final_answer_action(str(steps[i].get("action") or ""))
+        for i in act_indices[-2:]
+    ) if act_indices else False
+
     # 5. max_step_timeout
-    last_action = steps[-1].get("action") or ""
-    has_final_msg = _is_final_answer_action(last_action)
     if effective_n_steps >= cfg.max_steps_timeout and not has_final_msg:
         triggered_rules.append("max_step_timeout")
         evidence["max_step_timeout"] = f"effective_n_steps={effective_n_steps}"
         step_anomalies[-1].append("max_step_timeout")
 
-    # 6. empty_or_aborted_end
+    # 6. empty_or_aborted_end (WARNING-ONLY in v0.5: terminal errors can happen after valid submit!)
     ends_with_error = errors[-1]
     ends_with_noop_run = (
-        n_steps >= 2
-        and all(norm_actions[i].startswith("noop(") or norm_actions[i] == "" for i in (-1, -2))
+        len(act_indices) >= 2
+        and all(norm_actions[i].startswith("noop(") for i in act_indices[-2:])
     )
-    ends_infeasible = norm_actions[-1].startswith("report_infeasible(")
-    if ends_with_error or ends_with_noop_run or ends_infeasible:
+    ends_infeasible = (
+        bool(act_indices) and norm_actions[act_indices[-1]].startswith("report_infeasible(")
+    )
+    if ends_with_error or ends_with_noop_run or ends_infeasible or not act_indices:
         triggered_rules.append("empty_or_aborted_end")
         reasons = []
+        if not act_indices:
+            reasons.append("no_actions")
         if ends_with_error:
             reasons.append("trailing_error")
         if ends_with_noop_run:
@@ -387,22 +397,32 @@ def audit_trajectory_l1(
     )
     side_effect_risk = "side_effect_sentinel" in triggered_rules
 
-    # High-precision 0-token auto-reject candidate:
-    # Only fire on clear structural failure signals (never on side_effect or rollback alone!)
-    auto_reject_candidate = any(
-        r in triggered_rules
-        for r in (
-            "max_step_timeout",
-            "empty_or_aborted_end",
+    # High-precision 0-token Tail-Stuck Auto-Reject (v0.5):
+    # Only hard-reject when the agent ENDED stuck in a loop/stall or hit >=4 consecutive errors
+    # without sending a final answer. Trailing errors, mid-run recovered loops, and feasible
+    # 31-step tasks pass through to L2 VLM instead of being falsely killed!
+    tail_act_idxs = act_indices[-4:]
+    tail_action_loop = any(
+        "action_repeat_loop" in step_anomalies[i] for i in tail_act_idxs
+    )
+    tail_5_idxs = range(max(0, n_steps - 5), n_steps)
+    timeout_with_tail_loop = effective_n_steps >= cfg.max_steps_timeout and any(
+        any(x in step_anomalies[i] for x in ("action_repeat_loop", "state_stall", "url_oscillation"))
+        for i in tail_5_idxs
+    )
+    tail_state_stall = any(
+        "state_stall" in step_anomalies[i] for i in range(max(0, n_steps - 3), n_steps)
+    )
+    severe_error_streak = max_err_run >= 4
+
+    auto_reject_candidate = (not valid) or (len(act_indices) == 0) or (
+        (not has_final_msg)
+        and (
+            tail_action_loop
+            or timeout_with_tail_loop
+            or tail_state_stall
+            or severe_error_streak
         )
-    ) or (
-        "action_repeat_loop" in triggered_rules
-        and len(action_loop_steps) >= 2
-        and not has_final_msg
-    ) or (
-        "error_streak" in triggered_rules
-        and max_err_run >= 3
-        and not has_final_msg
     )
 
     # Risk score in [0, 1] for triage sorting

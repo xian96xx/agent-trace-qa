@@ -225,6 +225,9 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--allow-test", action="store_true")
     parser.add_argument("--data-root", type=Path, default=ROOT / "data" / "raw" / "agent_reward_bench")
+    parser.add_argument("--cohort-seed", type=int, default=None, help="Restrict evaluation to exact task-grouped cohort seed.")
+    parser.add_argument("--exclude-seed", type=int, default=None, help="Exclude tasks from prior cohort seed (asserts 0 overlap).")
+    parser.add_argument("--tasks-per-benchmark", type=int, default=7)
     parser.add_argument("--provider", choices=["openai_compat", "ollama"], default="openai_compat")
     parser.add_argument("--base-url", default="http://127.0.0.1:18080/v1")
     parser.add_argument("--model", default="qwen4-35b-a3b")
@@ -243,7 +246,28 @@ def main() -> None:
     splits = load_splits(args.data_root / "data" / "splits.csv")
     primaries = get_primary_annotations(annotations, splits, split_filter="test")
 
-    records = [r for r in primaries.values() if (args.data_root / traj_rel_path(r)).exists()]
+    if args.cohort_seed is not None:
+        from agent_trace_qa.dataset import select_stratified_task_rows
+        from agent_trace_qa.schema import unique_annotated_trajectories
+
+        all_test = unique_annotated_trajectories(annotations, splits, split_filter="test")
+        excl_ids: set[str] = set()
+        if args.exclude_seed is not None:
+            prev = select_stratified_task_rows(all_test, tasks_per_benchmark=args.tasks_per_benchmark, seed=args.exclude_seed)
+            excl_ids = {r["norm_task_id"] for r in prev}
+        cohort = select_stratified_task_rows(
+            all_test,
+            tasks_per_benchmark=args.tasks_per_benchmark,
+            seed=args.cohort_seed,
+            exclude_task_ids=excl_ids,
+        )
+        cohort_tids = {r["norm_task_id"] for r in cohort}
+        assert len(excl_ids & cohort_tids) == 0, "Cohort overlap detected!"
+        allowed_keys = {(r["benchmark"], r["model_name"], r["task_id"]) for r in cohort}
+        records = [r for k, r in primaries.items() if k in allowed_keys and (args.data_root / traj_rel_path(r)).exists()]
+        print(f"Cohort filter active: seed={args.cohort_seed}, excluded={len(excl_ids)} tasks from seed={args.exclude_seed}, overlap=0.")
+    else:
+        records = [r for r in primaries.values() if (args.data_root / traj_rel_path(r)).exists()]
     unique_tasks = sorted({(r["benchmark"], r["norm_task_id"]) for r in records})
     print(f"Loaded {len(records)} held-out TEST trajectories across {len(unique_tasks)} unique unseen tasks.")
     print("Benchmark counts:", dict(Counter(r["benchmark"] for r in records)))
@@ -485,7 +509,10 @@ def main() -> None:
     }
 
     report = {
+        "version": "v0.5",
         "split": "test_held_out",
+        "cohort_seed": args.cohort_seed,
+        "exclude_seed": args.exclude_seed,
         "model": args.model,
         "provider": args.provider,
         "n_tasks": len(unique_tasks),

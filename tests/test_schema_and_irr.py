@@ -173,3 +173,11 @@ def test_screenshot_path_stripping_and_compaction():
     assert len(tpicked) == 6  # 2 tasks * all 3 agents intact
     # Deterministic across repeated calls
     assert tpicked == select_stratified_task_rows(task_rows, tasks_per_benchmark=2, seed=42)
+
+    # Disjoint selection via exclude_task_ids guarantees 0 overlap
+    t2 = select_stratified_task_rows(
+        task_rows, tasks_per_benchmark=2, seed=99, exclude_task_ids=picked_tids
+    )
+    t2_tids = {r["norm_task_id"] for r in t2}
+    assert len(t2_tids) == 2
+    assert len(picked_tids & t2_tids) == 0

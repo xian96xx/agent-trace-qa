@@ -28,6 +28,7 @@ def main() -> None:
     parser.add_argument("--per-benchmark", type=int, default=0, help="Stratified cap per benchmark (0=all).")
     parser.add_argument("--tasks-per-benchmark", type=int, default=0, help="Task-grouped sampling preserving all agents per task.")
     parser.add_argument("--seed", type=int, default=20261225)
+    parser.add_argument("--exclude-seed", type=int, default=None, help="Exclude tasks picked by a previous cohort seed.")
     parser.add_argument("--no-compact", action="store_true", help="Keep raw axtree_obj/chat_messages bloat fields.")
     parser.add_argument("--max-trajs", type=int, default=None)
     args = parser.parse_args()
@@ -47,6 +48,7 @@ def main() -> None:
         per_benchmark=args.per_benchmark,
         tasks_per_benchmark=args.tasks_per_benchmark,
         seed=args.seed,
+        exclude_seed=args.exclude_seed,
         compact_json=not args.no_compact,
         max_trajs=args.max_trajs,
     )

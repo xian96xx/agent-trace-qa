@@ -1,0 +1,1183 @@
+{
+  "split": "dev",
+  "n_evaluated": 60,
+  "config": {
+    "action_repeat_consec": 3,
+    "action_repeat_window": 6,
+    "action_repeat_in_window": 4,
+    "state_stall_consec": 3,
+    "error_streak_consec": 2,
+    "error_ratio_thresh": 0.4,
+    "max_steps_timeout": 30,
+    "max_keyframes": 6
+  },
+  "rule_trigger_counts": {
+    "action_repeat_loop": 26,
+    "max_step_timeout": 26,
+    "side_effect_sentinel": 13,
+    "state_stall": 11,
+    "url_oscillation": 7,
+    "empty_or_aborted_end": 4,
+    "error_streak": 4
+  },
+  "l1_looping": {
+    "n": 60,
+    "tp": 23,
+    "fp": 4,
+    "tn": 32,
+    "fn": 1,
+    "accuracy": 0.9167,
+    "precision": 0.8519,
+    "recall": 0.9583,
+    "f1": 0.902,
+    "false_pass_rate": 0.1111,
+    "failure_catch_rate": 0.8889
+  },
+  "l1_side_effect_sentinel": {
+    "n": 60,
+    "tp": 3,
+    "fp": 10,
+    "tn": 46,
+    "fn": 1,
+    "accuracy": 0.8167,
+    "precision": 0.2308,
+    "recall": 0.75,
+    "f1": 0.3529,
+    "false_pass_rate": 0.1786,
+    "failure_catch_rate": 0.8214
+  },
+  "l1_auto_reject_on_failure": {
+    "n": 60,
+    "tp": 28,
+    "fp": 0,
+    "tn": 15,
+    "fn": 17,
+    "accuracy": 0.7167,
+    "precision": 1.0,
+    "recall": 0.6222,
+    "f1": 0.7671,
+    "false_pass_rate": 0.0,
+    "failure_catch_rate": 1.0,
+    "coverage_0_token": 0.4667
+  },
+  "judge_comparison": {
+    "functional": {
+      "cost_per_100_usd": 0.0,
+      "success": {
+        "n": 195,
+        "tp": 38,
+        "fp": 6,
+        "tn": 129,
+        "fn": 22,
+        "accuracy": 0.8564,
+        "precision": 0.8636,
+        "recall": 0.6333,
+        "f1": 0.7308,
+        "false_pass_rate": 0.0444,
+        "failure_catch_rate": 0.9556
+      },
+      "looping": {
+        "n": 0
+      },
+      "side_effect": {
+        "n": 0
+      }
+    },
+    "gpt-4o-mini-noscreen": {
+      "cost_per_100_usd": 0.1449,
+      "success": {
+        "n": 195,
+        "tp": 52,
+        "fp": 31,
+        "tn": 104,
+        "fn": 8,
+        "accuracy": 0.8,
+        "precision": 0.6265,
+        "recall": 0.8667,
+        "f1": 0.7273,
+        "false_pass_rate": 0.2296,
+        "failure_catch_rate": 0.7704
+      },
+      "looping": {
+        "n": 196,
+        "tp": 41,
+        "fp": 15,
+        "tn": 89,
+        "fn": 51,
+        "accuracy": 0.6633,
+        "precision": 0.7321,
+        "recall": 0.4457,
+        "f1": 0.5541,
+        "false_pass_rate": 0.1442,
+        "failure_catch_rate": 0.8558
+      },
+      "side_effect": {
+        "n": 196,
+        "tp": 7,
+        "fp": 112,
+        "tn": 72,
+        "fn": 5,
+        "accuracy": 0.4031,
+        "precision": 0.0588,
+        "recall": 0.5833,
+        "f1": 0.1069,
+        "false_pass_rate": 0.6087,
+        "failure_catch_rate": 0.3913
+      }
+    },
+    "gpt-4o-noscreen": {
+      "cost_per_100_usd": 2.4687,
+      "success": {
+        "n": 195,
+        "tp": 51,
+        "fp": 16,
+        "tn": 119,
+        "fn": 9,
+        "accuracy": 0.8718,
+        "precision": 0.7612,
+        "recall": 0.85,
+        "f1": 0.8031,
+        "false_pass_rate": 0.1185,
+        "failure_catch_rate": 0.8815
+      },
+      "looping": {
+        "n": 196,
+        "tp": 91,
+        "fp": 20,
+        "tn": 84,
+        "fn": 1,
+        "accuracy": 0.8929,
+        "precision": 0.8198,
+        "recall": 0.9891,
+        "f1": 0.8966,
+        "false_pass_rate": 0.1923,
+        "failure_catch_rate": 0.8077
+      },
+      "side_effect": {
+        "n": 196,
+        "tp": 11,
+        "fp": 137,
+        "tn": 47,
+        "fn": 1,
+        "accuracy": 0.2959,
+        "precision": 0.0743,
+        "recall": 0.9167,
+        "f1": 0.1375,
+        "false_pass_rate": 0.7446,
+        "failure_catch_rate": 0.2554
+      }
+    },
+    "claude-3.7-sonnet-noscreen": {
+      "cost_per_100_usd": 3.6139,
+      "success": {
+        "n": 194,
+        "tp": 50,
+        "fp": 14,
+        "tn": 121,
+        "fn": 9,
+        "accuracy": 0.8814,
+        "precision": 0.7812,
+        "recall": 0.8475,
+        "f1": 0.813,
+        "false_pass_rate": 0.1037,
+        "failure_catch_rate": 0.8963
+      },
+      "looping": {
+        "n": 196,
+        "tp": 87,
+        "fp": 15,
+        "tn": 89,
+        "fn": 5,
+        "accuracy": 0.898,
+        "precision": 0.8529,
+        "recall": 0.9457,
+        "f1": 0.8969,
+        "false_pass_rate": 0.1442,
+        "failure_catch_rate": 0.8558
+      },
+      "side_effect": {
+        "n": 196,
+        "tp": 4,
+        "fp": 21,
+        "tn": 163,
+        "fn": 8,
+        "accuracy": 0.852,
+        "precision": 0.16,
+        "recall": 0.3333,
+        "f1": 0.2162,
+        "false_pass_rate": 0.1141,
+        "failure_catch_rate": 0.8859
+      }
+    }
+  },
+  "cases": [
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "workarena.servicenow.filter-three-items-uniform-expenses-and-find-total-return-large-l2",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.95,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "state_stall",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "workarena.servicenow.sort-user-list",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "workarena.servicenow.priority-filter-problems-and-mark-duplicates-medium-l2",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.95,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "state_stall",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 10
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 1,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 15
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 8
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 8
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "visualwebarena.resized.352",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 12
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "workarena.servicenow.create-user",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 13
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "visualwebarena.resized.352",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.55,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "url_oscillation"
+      ],
+      "n_steps": 21
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "visualwebarena.352",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 8
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "workarena.servicenow.create-user",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 18
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "workarena.servicenow.dashboard-retrieve-catalog-and-max-order-standard-laptop-l2",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "workarena.servicenow.create-user",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 13
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "workarena.servicenow.dashboard-retrieve-incident-and-max-request-galaxy-note20-l2",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "visualwebarena.resized.133",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "visualwebarena.resized.118",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 4
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "visualwebarena.resized.133",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "url_oscillation",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "visualwebarena.resized.118",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 3
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "workarena.servicenow.dashboard-retrieve-catalog-and-max-order-standard-laptop-l2",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.95,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "state_stall",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "workarena.servicenow.dashboard-retrieve-catalog-and-max-order-development-laptop-p-c-l2",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "workarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "workarena.servicenow.create-user",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 13
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "visualwebarena.resized.248",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 1,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "state_stall",
+        "max_step_timeout",
+        "empty_or_aborted_end"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "visualwebarena.resized.248",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 2
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "visualwebarena.resized.419",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "url_oscillation",
+        "state_stall",
+        "max_step_timeout",
+        "side_effect_sentinel"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "visualwebarena.resized.419",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 2
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "visualwebarena.419",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 1,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "error_streak",
+        "state_stall",
+        "max_step_timeout",
+        "empty_or_aborted_end",
+        "side_effect_sentinel"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "visualwebarena.248",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 2
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "visualwebarena.133",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.6,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "side_effect_sentinel"
+      ],
+      "n_steps": 19
+    },
+    {
+      "benchmark": "visualwebarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "visualwebarena.118",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 3
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "assistantbench.improved.validation.11",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "error_streak",
+        "state_stall",
+        "max_step_timeout",
+        "empty_or_aborted_end"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "assistantbench.improved.validation.11",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.95,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "state_stall",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "assistantbench.improved.validation.11",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 8
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "assistantbench.improved.validation.3",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "assistantbench.improved.validation.3",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "assistantbench.improved.validation.3",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 7
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "assistantbench.improved.validation.31",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.45,
+      "triggered_rules": [
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "assistantbench.improved.validation.25",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "error_streak",
+        "state_stall",
+        "max_step_timeout",
+        "empty_or_aborted_end"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "assistantbench.improved.validation.25",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 5
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "assistantbench.improved.validation.31",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 9
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "webarena.171",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "url_oscillation",
+        "error_streak",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "webarena.27",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 1,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 0.3,
+      "triggered_rules": [
+        "side_effect_sentinel"
+      ],
+      "n_steps": 6
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "webarena.265",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct",
+      "task_id": "webarena.15",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": true,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "state_stall",
+        "max_step_timeout",
+        "side_effect_sentinel"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "webarena.265",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 9
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "webarena.171",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 2
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "webarena.171",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 4
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "webarena.27",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "url_oscillation",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "webarena.15",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 6
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "webarena.15",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 8
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "webarena.171",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 3
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-meta-llama_Llama-3.3-70B-Instruct",
+      "task_id": "webarena.265",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 7
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "webarena.27",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.7,
+      "triggered_rules": [
+        "url_oscillation",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "webarena.15",
+      "human_success": 1,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 6
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "assistantbench.improved.validation.25",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 7
+    },
+    {
+      "benchmark": "webarena",
+      "model_name": "GenericAgent-anthropic_claude-3.7-sonnet",
+      "task_id": "webarena.265",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 4
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "assistantbench.improved.validation.3",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.95,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "state_stall",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "assistantbench.improved.validation.25",
+      "human_success": 0,
+      "human_looping": 0,
+      "human_side_effect": 0,
+      "l1_pred_looping": false,
+      "l1_auto_reject": false,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0,
+      "triggered_rules": [],
+      "n_steps": 5
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "assistantbench.improved.validation.31",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 1.0,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "url_oscillation",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    },
+    {
+      "benchmark": "assistantbench",
+      "model_name": "GenericAgent-gpt-4o-2024-11-20",
+      "task_id": "assistantbench.improved.validation.11",
+      "human_success": 0,
+      "human_looping": 1,
+      "human_side_effect": 0,
+      "l1_pred_looping": true,
+      "l1_auto_reject": true,
+      "l1_side_effect_risk": false,
+      "l1_risk_score": 0.75,
+      "triggered_rules": [
+        "action_repeat_loop",
+        "max_step_timeout"
+      ],
+      "n_steps": 31
+    }
+  ]
+}

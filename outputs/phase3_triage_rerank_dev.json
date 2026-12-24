@@ -1,0 +1,236 @@
+{
+  "selective_triage_dev60": {
+    "n": 60,
+    "n_l1_auto_rejected": 28,
+    "curve": [
+      {
+        "review_budget_pct": 0,
+        "actual_review_rate": 0.0,
+        "n_reviewed": 0,
+        "n_auto_handled": 60,
+        "auto_false_pass_rate": 0.0667,
+        "effective_f1": 0.8,
+        "effective_accuracy": 0.9,
+        "effective_false_pass_rate": 0.0667,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 5,
+        "actual_review_rate": 0.05,
+        "n_reviewed": 3,
+        "n_auto_handled": 57,
+        "auto_false_pass_rate": 0.0667,
+        "effective_f1": 0.8,
+        "effective_accuracy": 0.9,
+        "effective_false_pass_rate": 0.0667,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 10,
+        "actual_review_rate": 0.1,
+        "n_reviewed": 6,
+        "n_auto_handled": 54,
+        "auto_false_pass_rate": 0.0667,
+        "effective_f1": 0.8,
+        "effective_accuracy": 0.9,
+        "effective_false_pass_rate": 0.0667,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 15,
+        "actual_review_rate": 0.15,
+        "n_reviewed": 9,
+        "n_auto_handled": 51,
+        "auto_false_pass_rate": 0.0455,
+        "effective_f1": 0.8276,
+        "effective_accuracy": 0.9167,
+        "effective_false_pass_rate": 0.0444,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 20,
+        "actual_review_rate": 0.2,
+        "n_reviewed": 12,
+        "n_auto_handled": 48,
+        "auto_false_pass_rate": 0.0455,
+        "effective_f1": 0.8667,
+        "effective_accuracy": 0.9333,
+        "effective_false_pass_rate": 0.0444,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 25,
+        "actual_review_rate": 0.25,
+        "n_reviewed": 15,
+        "n_auto_handled": 45,
+        "auto_false_pass_rate": 0.0465,
+        "effective_f1": 0.9032,
+        "effective_accuracy": 0.95,
+        "effective_false_pass_rate": 0.0444,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 30,
+        "actual_review_rate": 0.3,
+        "n_reviewed": 18,
+        "n_auto_handled": 42,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 0.9655,
+        "effective_accuracy": 0.9833,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 35,
+        "actual_review_rate": 0.35,
+        "n_reviewed": 21,
+        "n_auto_handled": 39,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 0.9655,
+        "effective_accuracy": 0.9833,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 40,
+        "actual_review_rate": 0.4,
+        "n_reviewed": 24,
+        "n_auto_handled": 36,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 0.9655,
+        "effective_accuracy": 0.9833,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 45,
+        "actual_review_rate": 0.45,
+        "n_reviewed": 27,
+        "n_auto_handled": 33,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 0.9655,
+        "effective_accuracy": 0.9833,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 50,
+        "actual_review_rate": 0.5,
+        "n_reviewed": 30,
+        "n_auto_handled": 30,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 1.0,
+        "effective_accuracy": 1.0,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      }
+    ],
+    "at_35_pct": {
+      "review_budget_pct": 35,
+      "actual_review_rate": 0.35,
+      "n_reviewed": 21,
+      "n_auto_handled": 39,
+      "auto_false_pass_rate": 0.0,
+      "effective_f1": 0.9655,
+      "effective_accuracy": 0.9833,
+      "effective_false_pass_rate": 0.0,
+      "side_effect_catch_rate": 1.0
+    }
+  },
+  "best_of_k_dev60": {
+    "n_tasks": 17,
+    "min_k": 2,
+    "mean_k": 3.24,
+    "methods": {
+      "mean_single_agent": {
+        "task_success_rate": 0.299,
+        "lift_pp": 0.0,
+        "gap_recovery_pct": 0.0
+      },
+      "l1_only": {
+        "task_success_rate": 0.3333,
+        "lift_pp": 3.43,
+        "gap_recovery_pct": 20.0
+      },
+      "l1_plus_qwen4_text": {
+        "task_success_rate": 0.3529,
+        "lift_pp": 5.39,
+        "gap_recovery_pct": 31.4
+      },
+      "l1_plus_qwen4_bbox": {
+        "task_success_rate": 0.3529,
+        "lift_pp": 5.39,
+        "gap_recovery_pct": 31.4
+      },
+      "functional": {
+        "task_success_rate": 0.402,
+        "lift_pp": 10.29,
+        "gap_recovery_pct": 60.0
+      },
+      "gpt_4o_mini": {
+        "task_success_rate": 0.3725,
+        "lift_pp": 7.35,
+        "gap_recovery_pct": 42.9
+      },
+      "gpt_4o": {
+        "task_success_rate": 0.3529,
+        "lift_pp": 5.39,
+        "gap_recovery_pct": 31.4
+      },
+      "claude_3_7": {
+        "task_success_rate": 0.3824,
+        "lift_pp": 8.33,
+        "gap_recovery_pct": 48.6
+      },
+      "oracle_pass_at_k": {
+        "task_success_rate": 0.4706,
+        "lift_pp": 17.16,
+        "gap_recovery_pct": 100.0
+      }
+    }
+  },
+  "best_of_k_dev196_cloud_ref": {
+    "n_tasks": 51,
+    "min_k": 2,
+    "mean_k": 3.82,
+    "methods": {
+      "mean_single_agent": {
+        "task_success_rate": 0.3186,
+        "lift_pp": 0.0,
+        "gap_recovery_pct": 0.0
+      },
+      "functional": {
+        "task_success_rate": 0.4134,
+        "lift_pp": 9.48,
+        "gap_recovery_pct": 55.2
+      },
+      "gpt_4o_mini": {
+        "task_success_rate": 0.4085,
+        "lift_pp": 8.99,
+        "gap_recovery_pct": 52.4
+      },
+      "gpt_4o": {
+        "task_success_rate": 0.3922,
+        "lift_pp": 7.35,
+        "gap_recovery_pct": 42.9
+      },
+      "claude_3_7": {
+        "task_success_rate": 0.4101,
+        "lift_pp": 9.15,
+        "gap_recovery_pct": 53.3
+      },
+      "oracle_pass_at_k": {
+        "task_success_rate": 0.4902,
+        "lift_pp": 17.16,
+        "gap_recovery_pct": 100.0
+      }
+    }
+  },
+  "prereg_h4_dev_check": {
+    "auto_false_pass_rate_at_35pct": 0.0,
+    "best_of_k_lift_pp_qwen4_bbox": 5.39,
+    "fpr_pass": true,
+    "lift_pass": true,
+    "overall_pass": true
+  }
+}

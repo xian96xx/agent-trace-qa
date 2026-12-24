@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentTrace-QA · GUI Agent 轨迹质检与复核台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <strong>AgentTrace-QA</strong>
+      <span id="datasetBadge" class="badge">Loading…</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="progressBadge" class="meta">0 / 0 reviewed</span>
+      <button id="exportCsvBtn" class="btn">Export CSV</button>
+      <button id="exportJsonBtn" class="btn btn-ghost">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="filters">
+        <select id="benchFilter"><option value="">All Benchmarks</option></select>
+        <select id="flagFilter">
+          <option value="">All Status</option>
+          <option value="disagree">Judge Disagrees w/ Human</option>
+          <option value="l1_reject">L1 Auto-Reject</option>
+          <option value="l1_loop">L1 Looping</option>
+          <option value="l1_side">L1 Side-Effect Risk</option>
+          <option value="human_fail">Human: Fail</option>
+          <option value="human_pass">Human: Pass</option>
+        </select>
+      </div>
+      <div id="caseList" class="case-list"></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="case-header">
+        <div>
+          <h1 id="caseTitle">Select a trajectory</h1>
+          <p id="caseGoal" class="goal"></p>
+        </div>
+        <div id="l1Chips" class="chips"></div>
+      </div>
+
+      <div class="viewer-grid">
+        <div class="stage-card">
+          <div class="stage-toolbar">
+            <div class="player-controls">
+              <button id="prevStepBtn" class="btn btn-sm">← Prev</button>
+              <button id="playBtn" class="btn btn-sm btn-primary">▶ Play</button>
+              <button id="nextStepBtn" class="btn btn-sm">Next →</button>
+              <span id="stepCounter" class="meta">Step 0 / 0</span>
+            </div>
+            <label class="toggle"><input type="checkbox" id="bboxToggle" checked /> Target BBox</label>
+          </div>
+          <div id="visualStage" class="visual-stage"></div>
+          <div id="timeline" class="timeline"></div>
+          <div class="step-detail">
+            <div class="kv"><span>URL</span><code id="stepUrl">-</code></div>
+            <div class="kv"><span>Action</span><code id="stepAction">-</code></div>
+            <div class="kv"><span>Thought</span><p id="stepThought">-</p></div>
+            <div id="stepErrorWrap" class="error-banner hidden"></div>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <div class="card">
+            <h3>Multi-Judge Verdict Matrix</h3>
+            <div id="verdictTable"></div>
+          </div>
+
+          <div class="card">
+            <h3>Human Quick Review <span class="hint">(keys: 1 / 2 / 3 / 4)</span></h3>
+            <div class="review-buttons">
+              <button id="revPassBtn" class="btn rev-btn">1 · Pass</button>
+              <button id="revFailBtn" class="btn rev-btn">2 · Fail</button>
+              <button id="revSideBtn" class="btn rev-btn">3 · Side Effect</button>
+              <button id="revLoopBtn" class="btn rev-btn">4 · Looping</button>
+            </div>
+            <textarea id="revNotes" rows="3" placeholder="Reviewer notes (saved in browser localStorage)…"></textarea>
+            <div id="revSavedMeta" class="meta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

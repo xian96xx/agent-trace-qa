@@ -1,0 +1,25 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+
+# Raw third-party datasets & local runtime artifacts (DO NOT COMMIT)
+data/raw/
+runs/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Local workbench containing real third-party trajectories/screenshots
+runs/workbench_local/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env

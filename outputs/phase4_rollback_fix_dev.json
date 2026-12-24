@@ -1,0 +1,39 @@
+{
+  "description": "Pre-freeze dev verification of state_rollback_to_initial (DOM hash + Pillow 64-bit dHash<=2) warning rule.",
+  "keyframe_bbox_blindspot_before": {
+    "clean_specificity": 0.8,
+    "rollback_last_frame": 0.3333,
+    "mean_blindspot_recall": 0.8
+  },
+  "keyframe_bbox_blindspot_after": {
+    "clean_specificity": 0.8,
+    "rollback_last_frame": 0.5333,
+    "mean_blindspot_recall": 0.85
+  },
+  "dev60_keyframe_bbox_ablation_before": {
+    "n": 60,
+    "tp": 12,
+    "fp": 3,
+    "tn": 42,
+    "fn": 3,
+    "accuracy": 0.9,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "false_pass_rate": 0.0667,
+    "failure_catch_rate": 0.9333
+  },
+  "dev60_keyframe_bbox_ablation_after": {
+    "n": 60,
+    "tp": 12,
+    "fp": 3,
+    "tn": 42,
+    "fn": 3,
+    "accuracy": 0.9,
+    "precision": 0.8,
+    "recall": 0.8,
+    "f1": 0.8,
+    "false_pass_rate": 0.0667,
+    "failure_catch_rate": 0.9333
+  }
+}

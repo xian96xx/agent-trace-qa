@@ -1,0 +1,32 @@
+{
+  "n_unique_trajectories": 1302,
+  "n_total_annotations": 1408,
+  "n_double_annotated": 106,
+  "fields": {
+    "trajectory_success": {
+      "n_pairs": 105,
+      "n_skipped_unsure": 1,
+      "raw_agreement": 0.8857,
+      "cohen_kappa": 0.7552
+    },
+    "trajectory_looping": {
+      "n_pairs": 106,
+      "n_skipped_unsure": 0,
+      "raw_agreement": 0.8962,
+      "cohen_kappa": 0.7704
+    },
+    "trajectory_side_effect": {
+      "n_pairs": 106,
+      "n_skipped_unsure": 0,
+      "raw_agreement": 0.9623,
+      "cohen_kappa": 0.6473
+    },
+    "trajectory_optimality": {
+      "n_pairs": 105,
+      "n_skipped_unsure": 1,
+      "raw_agreement": 0.6095,
+      "cohen_kappa": 0.4698,
+      "quadratic_weighted_kappa": 0.8372
+    }
+  }
+}

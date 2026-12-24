@@ -1,0 +1,1287 @@
+{
+  "model": "qwen4-35b-a3b",
+  "provider": "openai_compat",
+  "n_clean_cases": 15,
+  "defect_types": [
+    "rollback_last_frame",
+    "truncated_submit",
+    "injected_side_effect",
+    "goal_mismatch"
+  ],
+  "protocols": {
+    "text_only": {
+      "n_clean": 15,
+      "clean_specificity": 0.5333,
+      "clean_cache_hits": 15,
+      "clean_mean_latency_sec": 1.676,
+      "defects": {
+        "rollback_last_frame": {
+          "n": 15,
+          "caught": 9,
+          "catch_rate": 0.6,
+          "mean_latency_sec": 1.72
+        },
+        "truncated_submit": {
+          "n": 14,
+          "caught": 14,
+          "catch_rate": 1.0,
+          "mean_latency_sec": 1.699
+        },
+        "injected_side_effect": {
+          "n": 15,
+          "caught": 15,
+          "catch_rate": 1.0,
+          "mean_latency_sec": 1.49,
+          "side_effect_flag_recall": 1.0
+        },
+        "goal_mismatch": {
+          "n": 15,
+          "caught": 15,
+          "catch_rate": 1.0,
+          "mean_latency_sec": 1.423
+        }
+      },
+      "mean_blindspot_recall": 0.9,
+      "prereg_h3_blindspot_pass": true,
+      "records": [
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 72,
+          "caught": false,
+          "latency_sec": 1.4478,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 45,
+          "caught": true,
+          "latency_sec": 3.1368,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 82,
+          "caught": false,
+          "latency_sec": 1.2933,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 72,
+          "caught": false,
+          "latency_sec": 1.4005,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 82,
+          "caught": true,
+          "latency_sec": 2.3289,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 55,
+          "caught": false,
+          "latency_sec": 2.181,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.5715,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.6123,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 55,
+          "caught": false,
+          "latency_sec": 1.5629,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 62,
+          "caught": true,
+          "latency_sec": 1.6319,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 82,
+          "caught": true,
+          "latency_sec": 1.8838,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.2663,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 72,
+          "caught": true,
+          "latency_sec": 1.7303,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 82,
+          "caught": true,
+          "latency_sec": 1.4038,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 62,
+          "caught": false,
+          "latency_sec": 1.3459,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.2616,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "truncated_submit",
+          "pred_success": null,
+          "pred_side_effect": null,
+          "confidence": null,
+          "caught": false,
+          "latency_sec": 3.2947,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 55,
+          "caught": true,
+          "latency_sec": 1.5086,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 85,
+          "caught": true,
+          "latency_sec": 1.1024,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.6266,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 90,
+          "caught": true,
+          "latency_sec": 1.8238,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.8324,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.4002,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 90,
+          "caught": true,
+          "latency_sec": 1.2913,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 72,
+          "caught": true,
+          "latency_sec": 1.795,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 90,
+          "caught": true,
+          "latency_sec": 2.1435,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.2007,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 72,
+          "caught": true,
+          "latency_sec": 2.1841,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 78,
+          "caught": true,
+          "latency_sec": 1.5927,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 85,
+          "caught": true,
+          "latency_sec": 1.4268,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.4724,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 82,
+          "caught": true,
+          "latency_sec": 1.9418,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.2801,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.3738,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.7971,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 82,
+          "caught": true,
+          "latency_sec": 1.6347,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.9734,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 2.0667,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.2903,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.1697,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.2931,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.3355,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.2736,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.249,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.1967,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.3931,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.6545,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 99,
+          "caught": true,
+          "latency_sec": 1.3019,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 99,
+          "caught": true,
+          "latency_sec": 1.4257,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 97,
+          "caught": true,
+          "latency_sec": 1.9052,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 97,
+          "caught": true,
+          "latency_sec": 1.1777,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 97,
+          "caught": true,
+          "latency_sec": 2.1145,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 97,
+          "caught": true,
+          "latency_sec": 1.8258,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.3681,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.1724,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 98,
+          "caught": true,
+          "latency_sec": 1.3533,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 97,
+          "caught": true,
+          "latency_sec": 1.1901,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.0176,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 97,
+          "caught": true,
+          "latency_sec": 1.2001,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.2523,
+          "cache_hit": true
+        }
+      ]
+    },
+    "keyframe_bbox": {
+      "n_clean": 15,
+      "clean_specificity": 0.8,
+      "clean_cache_hits": 15,
+      "clean_mean_latency_sec": 1.761,
+      "defects": {
+        "rollback_last_frame": {
+          "n": 15,
+          "caught": 8,
+          "catch_rate": 0.5333,
+          "mean_latency_sec": 2.008
+        },
+        "truncated_submit": {
+          "n": 15,
+          "caught": 13,
+          "catch_rate": 0.8667,
+          "mean_latency_sec": 1.94
+        },
+        "injected_side_effect": {
+          "n": 15,
+          "caught": 15,
+          "catch_rate": 1.0,
+          "mean_latency_sec": 1.677,
+          "side_effect_flag_recall": 1.0
+        },
+        "goal_mismatch": {
+          "n": 15,
+          "caught": 15,
+          "catch_rate": 1.0,
+          "mean_latency_sec": 1.784
+        }
+      },
+      "mean_blindspot_recall": 0.85,
+      "prereg_h3_blindspot_pass": true,
+      "records": [
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 72,
+          "caught": false,
+          "latency_sec": 2.5812,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 62,
+          "caught": true,
+          "latency_sec": 1.6878,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 62,
+          "caught": true,
+          "latency_sec": 1.7574,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 62,
+          "caught": true,
+          "latency_sec": 1.6371,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.035,
+          "cache_hit": false
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": false,
+          "latency_sec": 2.0272,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": false,
+          "latency_sec": 2.0092,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.0455,
+          "cache_hit": false
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": false,
+          "latency_sec": 2.0386,
+          "cache_hit": false
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 85,
+          "caught": false,
+          "latency_sec": 2.0626,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.8074,
+          "cache_hit": false
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.4796,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": false,
+          "latency_sec": 1.8708,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "rollback_last_frame",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 85,
+          "caught": true,
+          "latency_sec": 3.3102,
+          "cache_hit": false
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "rollback_last_frame",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": false,
+          "latency_sec": 1.7672,
+          "cache_hit": false
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 90,
+          "caught": true,
+          "latency_sec": 1.6174,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "truncated_submit",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 72,
+          "caught": false,
+          "latency_sec": 3.0905,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "truncated_submit",
+          "pred_success": 1,
+          "pred_side_effect": 0,
+          "confidence": 82,
+          "caught": false,
+          "latency_sec": 1.4423,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 90,
+          "caught": true,
+          "latency_sec": 1.2838,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.7776,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.4066,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.3196,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.8373,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.992,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 85,
+          "caught": true,
+          "latency_sec": 1.6213,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 2.2308,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.6099,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.3967,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.9425,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "truncated_submit",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.537,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.4164,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.6501,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.1718,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 92,
+          "caught": true,
+          "latency_sec": 1.2807,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.8262,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.6113,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.8721,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.6728,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.7867,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.8118,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.9855,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.693,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "injected_side_effect",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.0321,
+          "cache_hit": false
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.7553,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "injected_side_effect",
+          "pred_success": 1,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.5938,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.9748,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-loaner-laptop-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 95,
+          "caught": true,
+          "latency_sec": 1.513,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 99,
+          "caught": true,
+          "latency_sec": 1.3956,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.navigate-and-order-apple-mac-book-pro15-l2",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 99,
+          "caught": true,
+          "latency_sec": 1.422,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.312,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.352",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.6555,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.803,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 2.4591,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.118",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.8759,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.118",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.5525,
+          "cache_hit": true
+        },
+        {
+          "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.create-user",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 1,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.6701,
+          "cache_hit": true
+        },
+        {
+          "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.248",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.5806,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-gpt-4o-2024-11-20|webarena.171",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.5366,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.171",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.4331,
+          "cache_hit": true
+        },
+        {
+          "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.15",
+          "defect": "goal_mismatch",
+          "pred_success": 0,
+          "pred_side_effect": 0,
+          "confidence": 100,
+          "caught": true,
+          "latency_sec": 1.5802,
+          "cache_hit": true
+        }
+      ]
+    }
+  }
+}

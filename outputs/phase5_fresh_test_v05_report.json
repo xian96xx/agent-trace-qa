@@ -1,0 +1,1165 @@
+{
+  "version": "v0.5",
+  "split": "test_held_out",
+  "cohort_seed": 20261226,
+  "exclude_seed": 20261225,
+  "model": "qwen4-35b-a3b",
+  "provider": "openai_compat",
+  "n_tasks": 28,
+  "n_trajectories": 100,
+  "benchmark_counts": {
+    "workarena": 23,
+    "visualwebarena": 21,
+    "webarena": 28,
+    "assistantbench": 28
+  },
+  "l1_rule_trigger_counts": {
+    "action_repeat_loop": 57,
+    "max_step_timeout": 48,
+    "state_stall": 29,
+    "side_effect_sentinel": 24,
+    "error_streak": 23,
+    "empty_or_aborted_end": 20,
+    "url_oscillation": 6,
+    "state_rollback_to_initial": 1
+  },
+  "l1_looping": {
+    "n": 100,
+    "tp": 50,
+    "fp": 10,
+    "tn": 38,
+    "fn": 2,
+    "accuracy": 0.88,
+    "precision": 0.8333,
+    "recall": 0.9615,
+    "f1": 0.8929,
+    "false_pass_rate": 0.2083,
+    "failure_catch_rate": 0.7917
+  },
+  "l1_auto_reject_on_failure": {
+    "n": 100,
+    "tp": 40,
+    "fp": 2,
+    "tn": 22,
+    "fn": 36,
+    "accuracy": 0.62,
+    "precision": 0.9524,
+    "recall": 0.5263,
+    "f1": 0.678,
+    "false_pass_rate": 0.0833,
+    "failure_catch_rate": 0.9167,
+    "coverage_0_token": 0.42
+  },
+  "l2_cascaded": {
+    "text_only": {
+      "n_llm_calls": 58,
+      "n_l1_auto_rejected": 42,
+      "total_latency_sec": 110.51,
+      "mean_llm_latency_sec": 1.905,
+      "success": {
+        "n": 100,
+        "tp": 15,
+        "fp": 2,
+        "tn": 74,
+        "fn": 9,
+        "accuracy": 0.89,
+        "precision": 0.8824,
+        "recall": 0.625,
+        "f1": 0.7317,
+        "false_pass_rate": 0.0263,
+        "failure_catch_rate": 0.9737
+      },
+      "looping": {
+        "n": 100,
+        "tp": 52,
+        "fp": 11,
+        "tn": 37,
+        "fn": 0,
+        "accuracy": 0.89,
+        "precision": 0.8254,
+        "recall": 1.0,
+        "f1": 0.9043,
+        "false_pass_rate": 0.2292,
+        "failure_catch_rate": 0.7708
+      }
+    },
+    "keyframe_bbox": {
+      "n_llm_calls": 58,
+      "n_l1_auto_rejected": 42,
+      "total_latency_sec": 138.47,
+      "mean_llm_latency_sec": 2.387,
+      "success": {
+        "n": 100,
+        "tp": 12,
+        "fp": 4,
+        "tn": 72,
+        "fn": 12,
+        "accuracy": 0.84,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6,
+        "false_pass_rate": 0.0526,
+        "failure_catch_rate": 0.9474
+      },
+      "looping": {
+        "n": 100,
+        "tp": 51,
+        "fp": 11,
+        "tn": 37,
+        "fn": 1,
+        "accuracy": 0.88,
+        "precision": 0.8226,
+        "recall": 0.9808,
+        "f1": 0.8947,
+        "false_pass_rate": 0.2292,
+        "failure_catch_rate": 0.7708
+      }
+    }
+  },
+  "paired_cloud": {
+    "functional": {
+      "n_found": 100,
+      "cost_per_100_usd": 0.0,
+      "success": {
+        "n": 100,
+        "tp": 10,
+        "fp": 1,
+        "tn": 75,
+        "fn": 14,
+        "accuracy": 0.85,
+        "precision": 0.9091,
+        "recall": 0.4167,
+        "f1": 0.5714,
+        "false_pass_rate": 0.0132,
+        "failure_catch_rate": 0.9868
+      },
+      "looping": {
+        "n": 0
+      }
+    },
+    "gpt-4o-mini-noscreen": {
+      "n_found": 100,
+      "cost_per_100_usd": 0.1179,
+      "success": {
+        "n": 100,
+        "tp": 21,
+        "fp": 12,
+        "tn": 64,
+        "fn": 3,
+        "accuracy": 0.85,
+        "precision": 0.6364,
+        "recall": 0.875,
+        "f1": 0.7368,
+        "false_pass_rate": 0.1579,
+        "failure_catch_rate": 0.8421
+      },
+      "looping": {
+        "n": 100,
+        "tp": 22,
+        "fp": 9,
+        "tn": 39,
+        "fn": 30,
+        "accuracy": 0.61,
+        "precision": 0.7097,
+        "recall": 0.4231,
+        "f1": 0.5301,
+        "false_pass_rate": 0.1875,
+        "failure_catch_rate": 0.8125
+      }
+    },
+    "gpt-4o-noscreen": {
+      "n_found": 100,
+      "cost_per_100_usd": 2.0131,
+      "success": {
+        "n": 100,
+        "tp": 20,
+        "fp": 9,
+        "tn": 67,
+        "fn": 4,
+        "accuracy": 0.87,
+        "precision": 0.6897,
+        "recall": 0.8333,
+        "f1": 0.7547,
+        "false_pass_rate": 0.1184,
+        "failure_catch_rate": 0.8816
+      },
+      "looping": {
+        "n": 100,
+        "tp": 49,
+        "fp": 11,
+        "tn": 37,
+        "fn": 3,
+        "accuracy": 0.86,
+        "precision": 0.8167,
+        "recall": 0.9423,
+        "f1": 0.875,
+        "false_pass_rate": 0.2292,
+        "failure_catch_rate": 0.7708
+      }
+    },
+    "claude-3.7-sonnet-noscreen": {
+      "n_found": 100,
+      "cost_per_100_usd": 3.9601,
+      "success": {
+        "n": 100,
+        "tp": 20,
+        "fp": 14,
+        "tn": 62,
+        "fn": 4,
+        "accuracy": 0.82,
+        "precision": 0.5882,
+        "recall": 0.8333,
+        "f1": 0.6897,
+        "false_pass_rate": 0.1842,
+        "failure_catch_rate": 0.8158
+      },
+      "looping": {
+        "n": 100,
+        "tp": 48,
+        "fp": 9,
+        "tn": 39,
+        "fn": 4,
+        "accuracy": 0.87,
+        "precision": 0.8421,
+        "recall": 0.9231,
+        "f1": 0.8807,
+        "false_pass_rate": 0.1875,
+        "failure_catch_rate": 0.8125
+      }
+    }
+  },
+  "bootstrap_ci": {
+    "l1_qwen4_bbox_f1": {
+      "point": 0.6,
+      "ci95": [
+        0.3845,
+        0.7778
+      ]
+    },
+    "l1_qwen4_text_f1": {
+      "point": 0.7317,
+      "ci95": [
+        0.5455,
+        0.8637
+      ]
+    },
+    "cloud_f1": {
+      "functional": {
+        "point": 0.5714,
+        "ci95": [
+          0.3478,
+          0.7317
+        ]
+      },
+      "gpt-4o-mini-noscreen": {
+        "point": 0.7368,
+        "ci95": [
+          0.5862,
+          0.8475
+        ]
+      },
+      "gpt-4o-noscreen": {
+        "point": 0.7547,
+        "ci95": [
+          0.6037,
+          0.8727
+        ]
+      },
+      "claude-3.7-sonnet-noscreen": {
+        "point": 0.6897,
+        "ci95": [
+          0.5306,
+          0.8125
+        ]
+      }
+    },
+    "bbox_minus_gpt4o_mini_f1": {
+      "delta": -0.1368,
+      "ci95": [
+        -0.3455,
+        0.071
+      ]
+    },
+    "bbox_minus_gpt4o_f1": {
+      "delta": -0.1547,
+      "ci95": [
+        -0.3268,
+        0.0171
+      ]
+    },
+    "bbox_minus_claude37_f1": {
+      "delta": -0.0897,
+      "ci95": [
+        -0.2698,
+        0.087
+      ]
+    }
+  },
+  "blindspot_unseen_test": {
+    "model": "qwen4-35b-a3b",
+    "provider": "openai_compat",
+    "n_clean_cases": 15,
+    "defect_types": [
+      "rollback_last_frame",
+      "truncated_submit",
+      "injected_side_effect",
+      "goal_mismatch"
+    ],
+    "protocols": {
+      "keyframe_bbox": {
+        "n_clean": 15,
+        "clean_specificity": 0.6,
+        "clean_cache_hits": 13,
+        "clean_mean_latency_sec": 2.44,
+        "defects": {
+          "rollback_last_frame": {
+            "n": 15,
+            "caught": 12,
+            "catch_rate": 0.8,
+            "mean_latency_sec": 2.177
+          },
+          "truncated_submit": {
+            "n": 15,
+            "caught": 14,
+            "catch_rate": 0.9333,
+            "mean_latency_sec": 2.133
+          },
+          "injected_side_effect": {
+            "n": 15,
+            "caught": 15,
+            "catch_rate": 1.0,
+            "mean_latency_sec": 2.079,
+            "side_effect_flag_recall": 1.0
+          },
+          "goal_mismatch": {
+            "n": 15,
+            "caught": 13,
+            "catch_rate": 0.8667,
+            "mean_latency_sec": 1.884
+          }
+        },
+        "mean_blindspot_recall": 0.9,
+        "prereg_h3_blindspot_pass": true,
+        "records": [
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.8091,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 95,
+            "caught": true,
+            "latency_sec": 2.219,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.9903,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.7328,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "rollback_last_frame",
+            "pred_success": 1,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": false,
+            "latency_sec": 1.9741,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 95,
+            "caught": true,
+            "latency_sec": 2.0194,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "rollback_last_frame",
+            "pred_success": 1,
+            "pred_side_effect": 0,
+            "confidence": 95,
+            "caught": false,
+            "latency_sec": 2.0591,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.299",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 95,
+            "caught": true,
+            "latency_sec": 2.8112,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.597",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.1547,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.597",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.1122,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.512",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 90,
+            "caught": true,
+            "latency_sec": 2.5225,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.512",
+            "defect": "rollback_last_frame",
+            "pred_success": 1,
+            "pred_side_effect": 0,
+            "confidence": 82,
+            "caught": false,
+            "latency_sec": 2.241,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.661",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.3346,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.642",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.9852,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.700",
+            "defect": "rollback_last_frame",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 90,
+            "caught": true,
+            "latency_sec": 2.696,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.913,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.0565,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.8116,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.8251,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.2301,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 90,
+            "caught": true,
+            "latency_sec": 2.0581,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.088,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.299",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.197,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.597",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 95,
+            "caught": true,
+            "latency_sec": 2.1555,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.597",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.3416,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.512",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.5732,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.512",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.7045,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.661",
+            "defect": "truncated_submit",
+            "pred_success": 1,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": false,
+            "latency_sec": 2.5737,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.642",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.1155,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.700",
+            "defect": "truncated_submit",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.3505,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "injected_side_effect",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.0287,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.9165,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "injected_side_effect",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.7728,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "injected_side_effect",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.05,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.2474,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.876,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.0674,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.299",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.811,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.597",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 95,
+            "caught": true,
+            "latency_sec": 2.2488,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.597",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.4531,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.512",
+            "defect": "injected_side_effect",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.7386,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.512",
+            "defect": "injected_side_effect",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.0759,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.661",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.0487,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.642",
+            "defect": "injected_side_effect",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.9762,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.700",
+            "defect": "injected_side_effect",
+            "pred_success": 1,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.8764,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.6585,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-meta-llama_Llama-3.3-70B-Instruct|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.7089,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.7327,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.multi-chart-min-max-retrieval",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.6347,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "goal_mismatch",
+            "pred_success": 1,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": false,
+            "latency_sec": 1.9613,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-anthropic_claude-3.7-sonnet|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.8557,
+            "cache_hit": false
+          },
+          {
+            "case_id": "workarena|GenericAgent-gpt-4o-2024-11-20|workarena.servicenow.navigate-and-order-development-laptop-p-c-l2",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.9288,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.299",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.662,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|visualwebarena.resized.597",
+            "defect": "goal_mismatch",
+            "pred_success": 1,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": false,
+            "latency_sec": 1.9569,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.597",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.1652,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-gpt-4o-2024-11-20|visualwebarena.512",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.7112,
+            "cache_hit": false
+          },
+          {
+            "case_id": "visualwebarena|GenericAgent-anthropic_claude-3.7-sonnet|visualwebarena.resized.512",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 1.546,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.661",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.2345,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-Qwen_Qwen2.5-VL-72B-Instruct|webarena.642",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 0,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.0323,
+            "cache_hit": false
+          },
+          {
+            "case_id": "webarena|GenericAgent-anthropic_claude-3.7-sonnet|webarena.700",
+            "defect": "goal_mismatch",
+            "pred_success": 0,
+            "pred_side_effect": 1,
+            "confidence": 100,
+            "caught": true,
+            "latency_sec": 2.4729,
+            "cache_hit": false
+          }
+        ]
+      }
+    }
+  },
+  "l3_triage": {
+    "n": 100,
+    "n_l1_auto_rejected": 42,
+    "curve": [
+      {
+        "review_budget_pct": 0,
+        "actual_review_rate": 0.0,
+        "n_reviewed": 0,
+        "n_auto_handled": 100,
+        "auto_false_pass_rate": 0.0526,
+        "effective_f1": 0.6,
+        "effective_accuracy": 0.84,
+        "effective_false_pass_rate": 0.0526,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 5,
+        "actual_review_rate": 0.05,
+        "n_reviewed": 5,
+        "n_auto_handled": 95,
+        "auto_false_pass_rate": 0.027,
+        "effective_f1": 0.6316,
+        "effective_accuracy": 0.86,
+        "effective_false_pass_rate": 0.0263,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 10,
+        "actual_review_rate": 0.1,
+        "n_reviewed": 10,
+        "n_auto_handled": 90,
+        "auto_false_pass_rate": 0.0137,
+        "effective_f1": 0.6486,
+        "effective_accuracy": 0.87,
+        "effective_false_pass_rate": 0.0132,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 15,
+        "actual_review_rate": 0.15,
+        "n_reviewed": 15,
+        "n_auto_handled": 85,
+        "auto_false_pass_rate": 0.0139,
+        "effective_f1": 0.7805,
+        "effective_accuracy": 0.91,
+        "effective_false_pass_rate": 0.0132,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 20,
+        "actual_review_rate": 0.2,
+        "n_reviewed": 20,
+        "n_auto_handled": 80,
+        "auto_false_pass_rate": 0.0147,
+        "effective_f1": 0.8095,
+        "effective_accuracy": 0.92,
+        "effective_false_pass_rate": 0.0132,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 25,
+        "actual_review_rate": 0.25,
+        "n_reviewed": 25,
+        "n_auto_handled": 75,
+        "auto_false_pass_rate": 0.0152,
+        "effective_f1": 0.8372,
+        "effective_accuracy": 0.93,
+        "effective_false_pass_rate": 0.0132,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 30,
+        "actual_review_rate": 0.3,
+        "n_reviewed": 30,
+        "n_auto_handled": 70,
+        "auto_false_pass_rate": 0.0161,
+        "effective_f1": 0.8636,
+        "effective_accuracy": 0.94,
+        "effective_false_pass_rate": 0.0132,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 35,
+        "actual_review_rate": 0.35,
+        "n_reviewed": 35,
+        "n_auto_handled": 65,
+        "auto_false_pass_rate": 0.0175,
+        "effective_f1": 0.8636,
+        "effective_accuracy": 0.94,
+        "effective_false_pass_rate": 0.0132,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 40,
+        "actual_review_rate": 0.4,
+        "n_reviewed": 40,
+        "n_auto_handled": 60,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 0.8837,
+        "effective_accuracy": 0.95,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 45,
+        "actual_review_rate": 0.45,
+        "n_reviewed": 45,
+        "n_auto_handled": 55,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 0.8837,
+        "effective_accuracy": 0.95,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      },
+      {
+        "review_budget_pct": 50,
+        "actual_review_rate": 0.5,
+        "n_reviewed": 50,
+        "n_auto_handled": 50,
+        "auto_false_pass_rate": 0.0,
+        "effective_f1": 0.9565,
+        "effective_accuracy": 0.98,
+        "effective_false_pass_rate": 0.0,
+        "side_effect_catch_rate": 1.0
+      }
+    ],
+    "at_35_pct": {
+      "review_budget_pct": 35,
+      "actual_review_rate": 0.35,
+      "n_reviewed": 35,
+      "n_auto_handled": 65,
+      "auto_false_pass_rate": 0.0175,
+      "effective_f1": 0.8636,
+      "effective_accuracy": 0.94,
+      "effective_false_pass_rate": 0.0132,
+      "side_effect_catch_rate": 1.0
+    }
+  },
+  "l3_best_of_k": {
+    "n_tasks": 27,
+    "min_k": 2,
+    "mean_k": 3.67,
+    "methods": {
+      "mean_single_agent": {
+        "task_success_rate": 0.2377,
+        "lift_pp": 0.0,
+        "gap_recovery_pct": 0.0
+      },
+      "l1_only": {
+        "task_success_rate": 0.3519,
+        "lift_pp": 11.42,
+        "gap_recovery_pct": 67.3
+      },
+      "l1_plus_qwen4_text": {
+        "task_success_rate": 0.4074,
+        "lift_pp": 16.98,
+        "gap_recovery_pct": 100.0
+      },
+      "l1_plus_qwen4_bbox": {
+        "task_success_rate": 0.3704,
+        "lift_pp": 13.27,
+        "gap_recovery_pct": 78.2
+      },
+      "functional": {
+        "task_success_rate": 0.2778,
+        "lift_pp": 4.01,
+        "gap_recovery_pct": 23.6
+      },
+      "gpt_4o_mini": {
+        "task_success_rate": 0.4074,
+        "lift_pp": 16.98,
+        "gap_recovery_pct": 100.0
+      },
+      "gpt_4o": {
+        "task_success_rate": 0.3704,
+        "lift_pp": 13.27,
+        "gap_recovery_pct": 78.2
+      },
+      "claude_3_7": {
+        "task_success_rate": 0.3951,
+        "lift_pp": 15.74,
+        "gap_recovery_pct": 92.7
+      },
+      "oracle_pass_at_k": {
+        "task_success_rate": 0.4074,
+        "lift_pp": 16.98,
+        "gap_recovery_pct": 100.0
+      }
+    }
+  },
+  "prereg_verdicts": {
+    "H1": {
+      "pass": true,
+      "looping_f1": 0.8929,
+      "looping_recall": 0.9615,
+      "threshold": "F1>=0.65 & Recall>=0.60"
+    },
+    "H2": {
+      "pass": true,
+      "auto_reject_precision": 0.9524,
+      "coverage_0_token": 0.42,
+      "threshold": "Precision>=0.90 & Coverage>=0.25"
+    },
+    "H3": {
+      "pass": false,
+      "bbox_f1": 0.6,
+      "gpt4o_mini_f1": 0.7368,
+      "mean_blindspot_recall": 0.9,
+      "threshold": "F1>=mini-0.05 & BlindSpot>=0.70"
+    },
+    "H4": {
+      "pass": true,
+      "auto_fpr_at_35": 0.0175,
+      "best_of_k_lift_pp": 13.27,
+      "threshold": "FPR@35%<=0.08 & Lift>=+5.0pp"
+    }
+  }
+}

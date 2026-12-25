@@ -4,6 +4,8 @@
 
 基于公开数据集 [`McGill-NLP/agent-reward-bench`](https://huggingface.co/datasets/McGill-NLP/agent-reward-bench)（1,302 条真实多模型执行轨迹 / 1,408 条专家标注 / 106 条双人复标），在单张消费级显卡（RTX 5060 Ti 16GB）上实现 **L1 零 Token 确定性体检 + L2 本地 `Qwen4-35B-A3B`（Basalt）+ L3 三路风险分流与 Best-of-K 选优**，全程**零云端 API、严格预注册冻结、两轮独立留出集迭代验证**。
 
+### [在线体验轨迹复盘与人工审核台（合成演示版）→](https://xian96xx.github.io/agent-trace-qa/)
+
 ---
 
 ## 一、核心价值：`v0.4 → v0.5` 工程迭代大反转（两轮零重叠留出集实测）
